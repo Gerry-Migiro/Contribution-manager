@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chama Contribution Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chama Contribution Tracker</h1>
+            <p>Manage member contributions with perfect WhatsApp alignment</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <h2>Paste Member List</h2>
+                <textarea 
+                    id="memberListInput" 
+                    placeholder="Paste your existing member list here...&#10;Example:&#10;001.Alice Doe               ✅200 ☑️400 ✔️100&#10;002.John Smith              ✅200 ____ ✔️100&#10;003.Mary Johnson            ✅200 ☑️400 ____"
+                    rows="8"
+                    inputmode="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                ></textarea>
+                <button id="parseListBtn" class="btn btn-primary">Parse Member List</button>
+            </section>
+
+            <section class="mpesa-section">
+                <h2>M-Pesa Updates</h2>
+                <div class="mpesa-inputs">
+                    <div class="mpesa-input-group">
+                        <label for="mpesa1">Installment 1 M-Pesa Message</label>
+                        <textarea 
+                            id="mpesa1" 
+                            placeholder="Paste M-Pesa message for installment 1..."
+                            rows="3"
+                            inputmode="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                        ></textarea>
+                        <button class="btn btn-secondary" data-installment="1">Update Installment 1</button>
+                    </div>
+                    
+                    <div class="mpesa-input-group">
+                        <label for="mpesa2">Installment 2 M-Pesa Message</label>
+                        <textarea 
+                            id="mpesa2" 
+                            placeholder="Paste M-Pesa message for installment 2..."
+                            rows="3"
+                            inputmode="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                        ></textarea>
+                        <button class="btn btn-secondary" data-installment="2">Update Installment 2</button>
+                    </div>
+                    
+                    <div class="mpesa-input-group">
+                        <label for="mpesa3">Installment 3 M-Pesa Message</label>
+                        <textarea 
+                            id="mpesa3" 
+                            placeholder="Paste M-Pesa message for installment 3..."
+                            rows="3"
+                            inputmode="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                        ></textarea>
+                        <button class="btn btn-secondary" data-installment="3">Update Installment 3</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="output-section">
+                <h2>WhatsApp Output</h2>
+                <div class="output-container">
+                    <pre id="formattedOutput" class="formatted-output">No data to display. Please paste a member list above.</pre>
+                </div>
+                <button id="copyBtn" class="btn btn-primary">Copy for WhatsApp</button>
+                <div id="copyFeedback" class="feedback"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
